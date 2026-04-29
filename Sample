@@ -1,0 +1,1463 @@
+				
+
+FOR
+
+DOCUMENT TITLE	 FOR 
+DOCUMENT REFERENCE	--<>--V
+VERSION NUMBER	.
+VERSION DATE	
+PREPARED BY	Name: Sridhar J
+
+Sign:  
+DOCUMENT REVIEW BY	Name:
+             
+Sign: 
+TECHNICAL REVIEW BY	Name:
+
+Sign:
+PROCESS REVIEW BY	Name:
+
+Sign: 
+APPROVED BY	Name:
+
+Sign: 
+
+
+
+
+
+
+
+
+
+Revision History
+
+S. NO.	VER. NO.	VER. DATE	CHANGED BY	SECTION (S) CHANGED	DESCRIPTION
+OF CHANGE
+1					
+
+
+Table of Contents
+1. Introduction	6
+1.1 Purpose	6
+1.2 Scope	6
+1.3 Definitions, Acronyms and Abbreviations	7
+1.4 References	9
+1.4.1 External Documents	9
+1.4.2 Internal Documents	9
+1.5 Document Overview	9
+2. Overall Description	11
+2.1 Product Perspective	11
+2.2 Product Functions	11
+2.3 User Classes and Characteristics	14
+2.4 Operating Environment	14
+2.5 Software Environment	15
+2.6 Design and Implementation Constraints	15
+2.7 User Documentation	16
+2.8 Assumptions and Dependencies	16
+3. External Interface Requirements	17
+3.1 User Interfaces	17
+3.2 Hardware Interfaces	17
+3.3 Software Interfaces	18
+3.4 Communications Interfaces	18
+4. Functional Requirements	19
+4.1 User Management and Authentication	19
+4.1.1 User Authentication	19
+4.1.2 4.1.2 User Management	20
+4.2  RSGU Operations	20
+4.2.1 RSGU Memory Testing	20
+4.2.2 RSGU BITE Testing	21
+4.2.3 Clock Monitoring	22
+4.3 CCMU Testing	22
+4.3.1 CCMU Memory Operations	22
+4.3.2 CCMU BITE Testing	23
+4.3.3 CCMU Flash Configuration	24
+4.4 CMM Testing	25
+4.4.1 CMM Memory Operations	25
+4.4.2 CMM BITE Operations	26
+4.4.3  CMM Flash Memory Operations	27
+4.5 DTM Testing	27
+4.5.1 HPA Configuration	27
+4.5.2  DTM Waveform Configuration	28
+4.5.3  DTM FPGA IAP Programming	29
+4.6 DRM Testing	30
+4.6.1  ADC Data Acquisition	30
+4.6.2 DRM Threshold Configuration	30
+4.7  DTRM Testing	31
+4.7.1 DTRM DAC Control	31
+4.7.2 DTRM DCM Attenuation Control	32
+4.7.3 Clock Switch Validation	33
+4.8  SPU Subsystem Testing	33
+4.8.1 SPU Signal Validation	33
+4.8.2 SPU Memory Operations	34
+4.8.3 SPU BITE Operations	35
+4.8.4 SPU Flash Memory Operations	36
+4.8.5 SPU ADC Data Acquisition and Plotting	36
+4.9 CSPU Subsystem Testing	37
+4.9.1 CSPU Signal Validation	37
+4.9.2 CSPU Memory Operations	38
+4.9.3 CSPU BITE Operations	39
+4.9.4 CSPU Flash Memory Operations	39
+4.9.5  CSPU ADC Data Acquisition and Plotting	40
+4.10  STPU Subsystem Testing	41
+4.10.1  STPU Signal Validation	41
+4.10.2 STPU Memory Operations	42
+4.10.3 STPU BITE Operations	42
+4.10.4 STPU Flash Memory Operations	43
+4.10.5  STPU ADC Data Acquisition and Plotting	44
+4.11  Calibration Operations	45
+4.11.1 RX Phase Calibration	45
+4.11.2  Rx Power Calibration	45
+4.11.3 TX Phase Calibration	46
+4.12  IQ Data Streaming and Retrieval	47
+4.12.1 IQ Data Streaming	47
+4.12.2 IQ Data Streaming Status Monitoring	47
+4.12.3  IQ Data Retrieving and Plotting	48
+4.13  Monitoring and Diagnostics	49
+4.13.1  Temperature Monitoring	49
+4.14  Block Mod Testing Framework	50
+4.14.1  Visual Test Configuration	50
+4.15  Reporting and Database	50
+4.15.1  Report Generation	50
+4.16  System Configuration	51
+4.16.1  Ethernet Configuration	51
+4.17  Debug Operations	52
+4.17.1 FPGA Register Debug	52
+4.18 System-Wide Additional Requirements	53
+4.18.1  Endurance Testing	53
+4.18.2 System Monitoring (Multi-Unit)	54
+4.18.3 Digital IQ Data Plotting	54
+4.18.4  Rx System Core Operations	55
+4.18.5 Block Mode Testing	56
+4.18.6  HSDC Data Streaming	56
+4.18.7  Action Log Management	57
+4.18.8  Pulsed CW Signal Generation	58
+4.18.9  Lane Validation Testing	58
+4.18.10  Chain Test BITE	59
+4.19  Application Settings	60
+4.19.1 Theme Selection	60
+5. Software System Attributes	61
+5.1 Performance Requirements	61
+5.2 Safety Requirements	61
+5.3 Security Requirements	61
+5.4 Software Quality Attributes	61
+5.5 Maintainability	61
+6. Other Requirements	62
+6.1 Hardware Requirement Details	62
+6.2 Software Requirement Details	62
+6.2.1 Application	62
+
+Introduction
+Purpose 
+This document describes the functional and non-functional requirements for the YEC2693 UHF Radar Chain Test Application. This software is designed to test, validate, and monitor various radar system modules including Digital Receiver Modules (DRM), Digital Transmitter Modules (DTM), and associated subsystems.The various entities involved in the design and development are listed below
+Table : Entities Involved in Software Development 
+Design and Developer	Data Patterns (India) Ltd.
+Development sites	Data Patterns (India) Ltd., Chennai
+Quality inspector	Internal QAC Team
+Customer	LRDE
+   Purpose	Design &Development of application software for 
+  Distribution list	Software Development Group
+ 	Internal QAC
+ 	Project Team
+   Project Nature	Internal
+
+Scope
+The scope of this document is to bring out all the functional requirements involved in the development of application .The UHF Radar Chain application is a comprehensive testing and monitoring platform for UHF radar subsystems. It provides:
+Hardware module testing and validation
+Real-time monitoring of system parameters
+Calibration operations for RX and TX chains
+User management and authentication
+Automated test execution capabilities
+Data logging and reporting
+Definitions, Acronyms and Abbreviations
+The acronyms and abbreviations used in this document are listed in the below table.
+Table : Acronyms and Definitions
+Acronyms	 Definitions
+SRS	Software RequirementsSpecification
+BID	Board ID
+ID	Identification
+PID	Project/ Product ID
+SID	System ID
+FPGA	Field Programmable Gate Array
+DDS 	Direct Digital Synthesizer
+FPGA	Field Programmable Gate Array
+PLL	PhaseLockLoop
+UART 	Universal Asynchronous Receiver and Transmitter
+CCMU	Central Control and Monitoring Unit
+CMM	Control and Monitoring Module
+RSGU	Radar Signal Generation Unit
+DTM	Digital Transmit Module
+LED	Light Emitting Diode
+TRS	Time Reference Signal
+RSS	Reference Synchronization Signal
+CODF	Central Optical Distribution Unit
+ODF	Optical Distribution Unit
+SFP+	Enhanced Small Form-Factor Pluggable
+EMI	Electro Magnetic Interference
+EMC	Electro Magnetic Compatibility
+DC	Direct Current
+AC	Alternating Current
+ADC	Analog-to-Digital Converter
+AES	Advanced Encryption Standard
+BITE	Built-In Test Equipment
+CDR	Clock and Data Recovery
+DAC	Digital-to-Analog Converter
+DDC	Digital Down Converter
+DDR4	Double Data Rate 4 SDRAM
+DDS	Direct Digital Synthesizer
+DCM	Digital Attenuation Module
+DTM	Digital Transmitter Module
+DRM	Digital Receiver Module
+DSP	Digital Signal Processor
+EEPROM	Electrically Erasable Programmable Read-Only Memory
+ETH	Ethernet
+FMCW	Frequency Modulated Continuous Wave
+FPGA	Field-Programmable Gate Array
+GUI	Graphical User Interface
+HPA	High Power Amplifier
+IBIT	Internal Built-In Test
+IQ	In-phase and Quadrature
+IP	Internet Protocol
+LED	Light Emitting Diode
+MAC	Media Access Control
+PLL	Phase-Locked Loop
+PCB	Printed Circuit Board
+PSU	Power Supply Unit
+RCS	Radar Cross Section
+RF	Radio Frequency
+RTS	Radar TargetSimulator
+RSGU	Remote System Gateway Unit
+SFP	Small Form-factor Pluggable
+SRS	Software Requirements Specification
+STPU	Subsystem Test Processing Unit
+TCP/IP	Transmission Control Protocol/Internet Protocol
+TRS	Time Reference Signal
+TX	Transmitter
+RX	Receiver
+UART	Universal Asynchronous Receiver-Transmitter
+UHF	Ultra High Frequency
+VCO	Voltage-Controlled Oscillator
+VISA	Virtual Instrument Software Architecture
+References
+Document reference	Title	Version	Date
+			
+			
+
+External Documents
+	NA
+Internal Documents
+The documents referred for deriving the software requirement specifications are available in below table.
+Table : Internal Document References
+Document reference	Title	Version	Date
+			
+
+Document Overview
+This document is organized in to the following sections.
+ Describes about the introduction of this document such as purpose, scope, list of acronyms and abbreviations, referenced documents and document overview. 
+Describes about overall description of the product perspective, product function, operating environment of application and constraints of design and implementation. 
+Describes about the external interface requirements such as the user interfaces, hardware and software interfaces and communication interfaces. 
+Covers the specific requirements which include the functional requirements, performance requirements and design constraints.
+Describes about the software system attributes. 
+Describes about the other requirements which covers the development environmental details of hardware and software.
+
+Overall Description
+Product Perspective
+The  UHF Radar Integration Testing Application is a self-contained desktop software product developed using the Qt framework. It is designed to test and validate the DP-RDR-8191 radar system and its associated subsystems in Site Acceptance Test (SAT) environment.The application communicates with hardware units via Ethernet using TCP/IP protocols.
+Product Functions
+The software shall perform the following operations:
+User Management and Authentication
+Multi-level user authentication (Admin, Operator, Viewer)
+User registration and profile management
+Password change and security policies
+Session management and lockout procedures
+RSGU Operations
+RSGU Memory Testing (DDR4, Flash, EEPROM)
+RSGU BITE Testing
+Clock Monitoring (Internal, External, TRS)
+CCMU Testing
+CCMU Memory Operations (DDR4, Flash, EEPROM)
+CCMU BITE Testing
+CCMU Flash Configuration
+CMM Testing
+CMM Memory Operations (DDR4, Flash, EEPROM)
+CMM BITE Operations
+CMM Flash Memory Operations
+DTM Testing
+DTM Memory Operations (DDR4, Flash, EEPROM)
+HPA Configuration and Monitoring
+DTM Waveform Configuration
+DTM FPGA IAP Programming
+DRM Testing
+DRM Memory Operations (DDR4, Flash, EEPROM)
+ADC Data Acquisition with FFT Analysis
+DRM Threshold Configuration
+DRM Status Monitoring
+DTRM Testing
+DTRM DAC Control
+DTRM DCM Attenuation Control
+DTRM Frequency Sweep RX Data Logging
+Clock Switch Validation
+SPU Subsystem Testing
+SPU Signal Validation (up to 16 units)
+SPU Memory Operations (DDR4, Flash, EEPROM)
+SPU BITE Operations
+SPU Flash Memory Operations
+SPU ADC Data Acquisition and Plotting
+CSPU Subsystem Testing
+CSPU Signal Validation (up to 16 units)
+CSPU Memory Operations (DDR4, Flash, EEPROM)
+CSPU BITE Operations
+CSPU Flash Memory Operations
+CSPU ADC Data Acquisition and Plotting with IQ Constellation
+STPU Subsystem Testing
+STPU Signal Validation (up to 16 units)
+STPU Memory Operations (DDR4, Flash, EEPROM)
+STPU BITE Operations
+STPU Flash Memory Operations
+STPU ADC Data Acquisition and Plotting
+IQ Data Streaming and Retrieval
+IQ Data Streaming with frequency spot selection (430-450 MHz)
+IQ Data Streaming Status Monitoring for 1920 channels across 120 DRM units
+IQ Data Retrieving and Plotting via 10G Ethernet from STPU subsystem
+Calibration Operations
+RX Phase Calibration (channels 1-1920)
+RX Power Calibration
+TX Phase Calibration
+Monitoring and Diagnostics
+Real-time Temperature Monitoring
+System Monitoring (Multi-Unit: CCMU, CMM, DTM, STPU, CSPU, SPU, DRM)
+SFP Transceiver Diagnostics
+Lane Validation Testing
+Block Mod Testing Framework
+Visual Test Configuration (Source/Sink/Process blocks)
+Block Mode Testing with scene-based configuration
+Data flow visualization
+Reporting and Database
+Test Result Logging
+Database Integration (MariaDB/MySQL)
+Report Generation (Excel, PDF)
+Action Log Management (save/delete/export)
+System Configuration
+Ethernet Configuration (IP, Subnet, Gateway, MAC)
+Power-on Initialization
+Burst Command Setup
+EEPROM Programming
+Debug Operations
+FPGA Register Debug (Read/Write)
+Digital IQ Data Plotting
+Scratchpad Testing
+System-Wide Operations
+Endurance Testing (HPA and system components)
+RX System Core Operations
+Chain Test BITE
+Pulsed CW Signal Generation
+Lane Validation Testing
+Application Settings
+Theme Selection (8 visual themes)
+Log Management
+Version and Checksum Display
+
+User Classes and Characteristics
+User Class	Characteristics	Frequency	Functions
+Administrator	High technical expertise, full system access, responsible for system configuration and user management	Daily	All functions including user management, system configuration, database management, advanced diagnostics
+Operator	Moderate technical expertise, trained on test procedures	Daily	Test execution, monitoring, calibration, basic diagnostics, report generation
+Viewer	Limited technical expertise, read-only access	Occasional	View test results, monitor status, access reports (no modification capabilities)
+
+Operating Environment
+The operating environment of the system is given in the below 
+S. No	NAME	DESCRIPTION
+1	Operating System	Windows 10
+2	Processor	Intel Core i7 Processor, 2.16GHz
+4	RAM	2GB SDRAM
+6	Key Board and Mouse	USB based
+7	Hard disk	500GB 
+
+
+Software Environment
+			Table : Development Environment
+S. No	Platform	Details
+1	Software type	Application Software
+2	Platform	Windows 10/11
+3	Compiler	MinGW
+4	IDE for Software	QT Creator 5.14.2
+5	IDE architecture	x86_64
+5	Programming language	C++ 
+
+Design and Implementation Constraints
+Technology Constraints:
+Must use Qt framework for cross-platform GUI development
+Database connectivity limited to SQL-compatible systems
+Instrument control restricted to VISA-compliant interfaces
+Hardware Constraints:
+Fixed communication protocol with hardware units
+Timing constraints for real-time monitoring
+Memory limitations for data logging
+Regulatory Constraints:
+Compliance with AS9100 quality standards
+Defense industry security requirements
+Data retention policies for test results
+Performance Constraints:
+Maximum response time of 2 seconds for UI operations
+Real-time monitoring update frequency of 1 Hz minimum
+Data acquisition sampling rates as per hardware specifications
+Development Constraints:
+C++11 or higher standard
+Modular architecture for maintainability
+Thread-safe operations for concurrent testing
+User Documentation
+  The following documents shall be prepared for DP-RDR-8191.
+Software Design Document (SDD)
+Test Procedure (TPR)
+Version Definition Document  (VDD)
+Assumptions and Dependencies
+Hardware modules are properly connected and powered
+Network connectivity is available for Ethernet communication
+Required libraries are installed in the system
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+External Interface Requirements
+User Interfaces
+General UI Characteristics:
+Application follows Qt Fusion style for consistent cross-platform appearance
+Full-screen and maximized window modes supported
+Menu bar at the top with categorized operations
+Status bar at the bottom showing connection status and progress
+Action log panel for tracking user activities
+ Dockable widgets
+UI Components:
+Dialog boxes for configuration and data entry
+Tabbed interfaces for multi-function panels
+Charts and graphs for data visualization (QCustomPlot, Qt Charts)
+Tree views for hierarchical data (Block Mod)
+Tables for structured data display
+Progress indicators for long operations
+LED indicators for status visualization
+Hardware Interfaces
+Interface	Protocol	Description
+Ethernet	TCP/IP	Primary communication with hardware modules
+SFP	I2C	SFP transceiver communication
+FPGA	Ethernet	FPGA register access
+EEPROM	I2C	EEPROM read/write
+
+
+Software Interfaces
+Database Interface:
+MariaDB/MySQL via Qt SQL module
+Connection pooling for performance
+Third-Party Libraries:
+QXlsx: Excel file generation and parsing
+QCustomPlot: Scientific charting and data visualization
+HSDCProAutomation: High-Speed Data Converter testing
+BlockMod: Visual test configuration framework
+Communications Interfaces
+Ethernet:
+	Ethernet interface shall be used to perform command response protocol. The application send the command to FPGA and get response from FPGA. This communication is used to write and read the specified data to / from FPGA register locations.
+ IP Address 	: XXX.XXX.XXX.XXX (configurable)
+ Port Number 	:  YYYYY(configurable)
+Message Types:
+Command/Response: Synchronous operations
+Event: Asynchronous status updates
+Security:
+Checksum validation for data integrity
+
+
+
+
+
+
+
+Functional Requirements
+User Management and Authentication
+User Authentication
+Field	Value
+Requirement ID	FR-001
+Description	Secure user authentication with multi-level access control.
+Input	Username (4-50 chars), Password (8-128 chars), User Role (Admin, Operator, Viewer).
+Processing	• Validate username format and length constraints
+• Verify password meets complexity requirements
+• Hash password using SHA-256 algorithm with salt
+• Validate user role against predefined roles
+• Query user database for credential verification
+• Log authentication attempt with timestamp and result
+Output	Authentication Result (Boolean + Message)
+
+4.1.2 User Management
+Field	Value
+Requirement ID	FR-002
+Description	Administrators create, modify, and delete user accounts and roles.
+Input	User Profile data, Role assignment
+Processing	• Validate user input data for format and constraints
+• Check for duplicate usernames
+• Encrypt sensitive user data
+• Assign role-based permissions
+• Update user database with transaction integrity
+• Generate audit log entries for create/modify/delete operations
+• Notify affected users of account changes
+• Refresh active user sessions
+Output	Updated User List table, Audit log records
+
+
+ RSGU Operations
+RSGU Memory Testing
+Field	Value
+Requirement ID	FR-003
+Description	Perform DDR4, Flash, and EEPROM interface tests on RSGU.
+Input	Memory Test Type (DDR4, User/Config Flash), Test Pattern (Hex), Address Range
+Processing	• Initialize memory controller registers
+• Configure test pattern generator
+• Execute walking 1s/0s bus test pattern
+• Perform address line decoding verification
+• Calculate and compare checksums
+• Iterate through specified address range
+• Detect and log bit errors
+• Compute 32-bit CRC for data integrity verification
+• Generate pass/fail determination based on error threshold
+Output	Pass/Fail status, Error details, 32-bit CRC Checksum
+
+RSGU BITE Testing
+Field	Value
+Requirement ID	FR-004
+Description	Built-In Test Equipment (BITE) for RSGU subsystem validation
+Input	 Unit selection
+Processing	• Initialize BITE test sequence for selected subsystem
+• Execute register read operations to read health status registers
+• Monitor PL (Programmable Logic) configuration status
+• Verify PS (Processing System) operation
+• Check SFP transceiver presence and link status
+• Evaluate status registers against expected values
+• Aggregate subsystem health data
+• Generate comprehensive BITE result table with per-subsystem pass/fail indicators
+Output	BITE result table, Pass/Fail indicators per sub-system
+
+
+
+Clock Monitoring
+Field	Value
+Requirement ID	FR-006
+Description	Monitor and validate clock signals
+Input	Clock Source (Internal, External, TRS), Monitoring Interval (100ms-60s)
+Processing	• Configure clock monitoring timer with specified interval
+• Validate 100MHz clock signal presence and frequency accuracy
+• Detect OCXO (Oven Controlled Crystal Oscillator) lock status
+• MonitorRSS signal 
+Output	Boolean Lock/Unlock indication, Timestamped clock status records
+
+
+CCMU Testing
+CCMU Memory Operations
+Field	Value
+Requirement ID	FR-008
+Description	Comprehensive testing of dual DDR4 chips, Flash, and EEPROM on CCMU.
+Input	CCMU Memory Type selection, Pattern, Address Start/End
+Processing	• Select target memory chip (DDR4/Flash/EEPROM)
+• Initialize memory controller for selected device
+• Verify memory capacity through boundary testing
+• Execute bus validation patterns (walking 1s, marching 1s)
+• Track test progress non-blockingly using progress counter
+• Calculate error count from mismatched data
+• Retrieve and store binary test data for analysis
+• Update progress indicator (0-100%) in real-time
+• Generate completion status upon test finish
+Output	Error Count, retrieved Binary Data, 0-100% Progress indicator
+
+CCMU BITE Testing
+Field	Value
+Requirement ID	FR-012
+Description	Built-In Test Equipment for CCMU clock subsystem validation
+Input	 Unit selection
+Processing	• Initialize BITE test sequence for selected subsystem
+• Execute register read operations to read health status registers
+• Check SFP transceiver presence and link status
+• Evaluate status registers against expected values
+• Aggregate subsystem health data
+• Generate comprehensive BITE result table with per-subsystem pass/fail indicators
+Output	BITE result table, Clock lock status, Error details
+
+CCMU Flash Configuration
+Field	Value
+Requirement ID	FR-014
+Description	Configuration flash management for CCMU
+Input	Flash operation type, Configuration data, Storage location
+Processing	• Select flash operation (read/write/verify)
+• Program flash controller registers with operation parameters
+• Write configuration data to specified flash address
+• Execute flash read-back for validation
+• Compare written data against original for integrity
+• Generate configuration status response
+• Store verification result in system log
+• Update flash configuration metadata
+Output	Configuration status, Flash read data, Verification result
+
+
+
+
+
+
+
+CMM Testing
+CMM Memory Operations
+Field	Value
+Requirement ID	FR-008
+Description	Comprehensive testing of dual DDR4 chips, Flash, and EEPROM on CMM.
+Input	CMM Memory Type selection, Pattern, Address Start/End
+Processing	• Select target CMM memory device (DDR4/Flash/EEPROM)
+• Initialize memory controller for CMM interface
+• Verify memory capacity through boundary address testing
+• Execute bus validation using configurable test patterns
+• Track test progress non-blockingly allowing UI updates
+• Calculate error count from data comparison
+• Retrieve binary test data for diagnostic analysis
+• Update real-time progress indicator (0-100%)
+• Generate test completion status and summary report
+Output	Error Count, retrieved Binary Data, 0-100% Progress indicator
+
+
+
+CMM BITE Operations
+Field	Value
+Requirement ID	FR-009
+Description	Comprehensive BITE testing for CMM including all subsystems
+Input	 Unit selection
+Processing	• Initialize BITE test sequence for selected CMM unit
+• Poll subsystem health registers (Memory controller, SFP transceivers, Clock PLL)
+• Validate register contents against expected values
+• Detect and categorize errors by subsystem type
+• Aggregate BITE status across all selected subsystems
+• Generate detailed BITE status table with error codes
+• Update LED pass/fail indicators based on overall result
+• Log BITE execution to audit trail
+Output	BITE status table, Error codes, LED pass/fail indicators
+
+ CMM Flash Memory Operations
+Field	Value
+Requirement ID	FR-010
+Description	Configuration flash read/write operations for CMM
+Input	Flash operation type (Read/Write/Erase), Address range, Data pattern
+Processing	• Initialize flash controller for CMM
+• Program flash controller registers with operation type and address range
+• Execute erase sectors if required
+• Write data pattern to specified flash locations
+• Perform checksum verification of written data
+• Ensure persistent storage integrity
+• Generate write confirmation response
+• Calculate and store checksum value for future verification
+Output	Read data, Write confirmation, Checksum value
+
+
+DTM Testing
+HPA Configuration
+Field	Value
+Requirement ID	FR-011
+Description	Monitor High Power Amplifier (HPA) for Transmitter Module.
+Input	Unit Selection
+Processing	• Enable remote monitoring thread for continuous HPA status
+• Read back current HPA operating state
+• Measure actual output power level using internal sensors
+• Compare configured vs actual values
+• Report operating state and measured parameters
+Output	Current HPA Operating State, actual measured power level
+
+ DTM Waveform Configuration
+Field	Value
+Requirement ID	FR-017
+Description	Configure output waveforms for DTM transmitter
+Input	Waveform type, Frequency, Amplitude, Pulse parameters
+Processing	• Initialize waveform generator module
+• Configure waveform type
+• Set output frequency parameters
+• Configure amplitude level
+• Program pulse width and duty cycle if applicable
+• Load waveform parameters to DAC
+• Verify waveform configuration status
+• Activate selected waveform profile
+• Update active waveform profile display
+Output	Waveform configuration status.
+
+ DTM FPGA IAP Programming
+Field	Value
+Requirement ID	FR-019
+Description	In-Application Programming for DTM FPGA
+Input	FPGA image file, Programming mode, Verification flag
+Processing	• Load FPGA image file into programming buffer
+• Configure FPGA register map for IAP operation
+• Execute image loading sequence to FPGA configuration memory
+• Perform post-programming verification if enabled
+• Compare programmed content against source image
+• Determine programming success/failure status
+• Generate verification result report
+• Report FPGA version after programming
+• Update FPGA configuration status
+Output	Programming status, Verification result, FPGA version
+
+DRM Testing
+ ADC Data Acquisition
+Field	Value
+Requirement ID	FR-013
+Description	ADC testing with continuous or single-shot data capture and FFT analysis.
+Input	ADC Channel of 1DRM (1-16) or 2 DRM's (1-32), Sample Count (1024-13K), FFT Window (Hamming/Blackman)
+Processing	• Select specified ADC channel from DRM unit(s)
+• Configure sample count within valid range
+• Apply selected FFT window function (Hamming/Blackman)
+• Capture time-domain ADC samples
+• Perform Time to Frequency domain conversion using FFT algorithm
+• Calculate SFDR (Spurious-Free Dynamic Range)
+• Apply gain and phase calibration corrections
+• Generate FFT plot with frequency vs magnitude
+• Render time domain graph
+• Compute harmonic distortion values
+Output	FFT Plot (Freq vs Mag), Time Domain Graph, Harmonic distortion values
+
+DRM Threshold Configuration
+Field	Value
+Requirement ID	FR-015
+Description	Configure system thresholds for DRM operations
+Input	Threshold type, Threshold values, Alert limits
+Processing	• Identify threshold type (voltage, power, temperature, etc.)
+• Program threshold registers with specified values
+• Validate threshold limits against hardware constraints
+• Configure alert generation thresholds
+• Update threshold configuration in non-volatile storage
+• Verify threshold register contents
+• Generate configuration status response
+• Return current threshold values for confirmation
+Output	Threshold configuration status, Current threshold values
+
+
+ DTRM Testing
+DTRM DAC Control
+Field	Value
+Requirement ID	FR-021
+Description	Digital to Analog Converter control and configuration
+Input	Polarization channel selection, Frequency (430 to 450 MHz), Power (0 to -75 dBm)
+Processing	• Select target polarization channel
+• Configure DAC frequency within 430-450 MHz range
+• Set output power level within 0 to -75 dBm range
+• Program DAC control registers
+• Generate waveform based on configured frequency and power parameters
+• Verify DAC configuration status
+Output	Waveform configuration status, Active waveform profile
+
+DTRM DCM Attenuation Control
+Field	Value
+Requirement ID	FR-022
+Description	Digital Clock Manager attenuation configuration
+Input	Attenuation channel, Attenuation level (dB)
+Processing	• Select target attenuation channel
+• Program attenuator register with specified dB level
+• Execute attenuator control sequence
+• Verify attenuation level through register readback
+• Compare actual attenuation against commanded value
+• Generate attenuation status response
+• Return current attenuation level for confirmation
+• Log attenuation change
+Output	Attenuation status, Current attenuation level
+
+Clock Switch Validation
+Field	Value
+Requirement ID	FR-018
+Description	Validation of redundant clock source selection for DTRM
+Input	Clock Source selection (Switch A/B), Trigger mode
+Processing	• Select clock source path (Switch A or B)
+• Configure trigger mode (manual/auto)
+• Execute redundant path failover test sequence
+• Monitor clock lock status during switching
+• Verify clock continuity during transition
+• Measure switching time and stability
+• Determine active source indicator
+• Generate lock status boolean
+• Report validation results
+Output	Active source indicator, Lock status boolean
+
+ SPU Subsystem Testing
+SPU Signal Validation
+Field	Value
+Requirement ID	FR-020
+Description	Signal Processing Unit validation for multi-unit configurations (up to 16).
+Input	Unit selection, Test checkbox list (Memory, SFP, BITE)
+Processing	• Select target SPU unit from available units (1-16)
+• Configure test selection based on checkbox list
+• Execute signal processing chain validation sequence
+• Perform SFP health polling for optical interfaces
+• Run selected tests (Memory, SFP, BITE)
+• Aggregate per-unit test results
+• Generate Per-unit Test Report with individual results
+• Update LED-based pass/fail indicators for each unit
+Output	Per-unit Test Report, LED-based pass/fail indicators
+
+
+
+
+SPU Memory Operations
+Field	Value
+Requirement ID	FR-008
+Description	Comprehensive testing of dual DDR4 chips, Flash, and EEPROM on SPU.
+Input	SPU Memory Type selection, Pattern, Address Start/End
+Processing	• Select target SPU memory device (DDR4/Flash/EEPROM)
+• Initialize SPU memory controller
+• Verify memory capacity through boundary testing
+• Execute bus validation using selected test pattern
+• Track test progress non-blockingly for UI responsiveness
+• Calculate error count from data comparison
+• Retrieve binary test data for analysis
+• Update real-time progress indicator (0-100%)
+• Generate completion status report
+Output	Error Count, retrieved Binary Data, 0-100% Progress indicator
+
+SPU BITE Operations
+Field	Value
+Requirement ID	FR-009
+Description	Comprehensive BITE testing for SPU including all subsystems
+Input	BITE test selection (Memory, SFP, Clock, General), Unit selection
+Processing	• Initialize BITE test sequence for selected SPU unit(s)
+• Poll subsystem health registers (Memory, SFP, Clock, General)
+• Validate register contents and detect errors
+• Aggregate BITE status across selected subsystems
+• Generate detailed BITE status table
+• Categorize and report error codes
+• Update LED pass/fail indicators
+• Log BITE execution to system audit trail
+Output	BITE status table, Error codes, LED pass/fail indicators
+
+SPU Flash Memory Operations
+Field	Value
+Requirement ID	FR-010
+Description	Configuration flash read/write operations for SPU
+Input	Flash operation type (Read/Write/Erase), Address range, Data pattern
+Processing	• Initialize SPU flash controller
+• Program flash controller with operation type and address range
+• Execute erase operation if required
+• Write data pattern to specified flash locations
+• Perform flash read-back for verification
+• Execute checksum verification
+• Ensure persistent storage integrity
+• Generate read data or write confirmation
+• Calculate and return checksum value
+Output	Read data, Write confirmation, Checksum value
+
+SPU ADC Data Acquisition and Plotting
+Field	Value
+Requirement ID	FR-025
+Description	ADC data acquisition and real-time plotting for SPU
+Input	ADC channel, Sample count, Plot update rate
+Processing	• Select specified DRM Lanefrom SPU
+• Configure sample count for acquisition
+• Set plot update rate for real-time display
+• Capture ADC data samples
+• Perform FFT processing on acquired data
+• Process time domain data for plotting
+• Process frequency domain data for spectrum display
+• Update real-time ADC plot with new data
+• Render FFT spectrum visualization
+• Calculate and display data statistics
+Output	Real-time ADC plot, FFT spectrum, Data statistics
+
+
+CSPU Subsystem Testing
+CSPU Signal Validation
+Field	Value
+Requirement ID	FR-020
+Description	Signal Processing Unit validation for multi-unit configurations (up to 16).
+Input	Unit selection, Test checkbox list (Memory, SFP, BITE)
+Processing	• Select target CSPU unit from available units (1-16)
+• Configure test selection based on checkbox list
+• Execute signal processing chain validation sequence
+• Perform SFP health polling for optical interfaces
+• Run selected tests (Memory, SFP, BITE)
+• Aggregate per-unit test results
+• Generate Per-unit Test Report with individual results
+• Update LED-based pass/fail indicators for each unit
+Output	Per-unit Test Report, LED-based pass/fail indicators
+
+CSPU Memory Operations
+Field	Value
+Requirement ID	FR-008
+Description	Comprehensive testing of dual DDR4 chips, Flash, and EEPROM on CSPU.
+Input	CSPU Memory Type selection, Pattern, Address Start/End
+Processing	• Select target CSPU memory device (DDR4/Flash/EEPROM)
+• Initialize CSPU memory controller
+• Verify memory capacity through boundary address testing
+• Execute bus validation using selected test pattern
+• Track test progress non-blockingly for UI updates
+• Calculate error count from data comparison
+• Retrieve binary test data for diagnostic analysis
+• Update real-time progress indicator (0-100%)
+• Generate completion status and summary
+Output	Error Count, retrieved Binary Data, 0-100% Progress indicator
+
+CSPU BITE Operations
+Field	Value
+Requirement ID	FR-009
+Description	Comprehensive BITE testing for CSPU including all subsystems
+Input	BITE test selection (Memory, SFP, Clock, General), Unit selection
+Processing	• Initialize BITE test sequence for selected CSPU unit(s)
+• Poll subsystem health registers (Memory controller, SFP transceivers, Clock PLL, General)
+• Validate register contents against expected values
+• Detect and categorize errors by subsystem
+• Aggregate BITE status across selected subsystems
+• Generate detailed BITE status table with error codes
+• Update LED pass/fail indicators
+• Log BITE execution to audit trail
+Output	BITE status table, Error codes, LED pass/fail indicators
+
+CSPU Flash Memory Operations
+Field	Value
+Requirement ID	FR-010
+Description	Configuration flash read/write operations for CSPU
+Input	Flash operation type (Read/Write/Erase), Address range, Data pattern
+Processing	• Initialize CSPU flash controller
+• Program flash controller registers with operation parameters
+• Execute erase operation if required
+• Write data pattern to specified flash locations
+• Perform flash read-back for verification
+• Execute checksum verification for data integrity
+• Ensure persistent storage
+• Generate read data or write confirmation response
+• Calculate and return checksum value
+Output	Read data, Write confirmation, Checksum value
+
+ CSPU ADC Data Acquisition and Plotting
+Field	Value
+Requirement ID	FR-026
+Description	ADC data acquisition and real-time plotting for CSPU
+Input	ADC channel, Sample count, Plot update rate
+Processing	• Select specified SPU Lane from CSPU
+• Configure sample count for data acquisition
+• Set plot update rate for real-time visualization
+• Capture ADC data samples
+• Perform FFT processing on acquired data
+• Process IQ (In-phase/Quadrature) data for constellation generation
+• Update real-time ADC plot
+• Render IQ constellation diagram
+• Calculate and display data statistics including EVM
+Output	Real-time ADC plot, IQ constellation, Data statistics
+
+
+ STPU Subsystem Testing
+ STPU Signal Validation
+Field	Value
+Requirement ID	FR-020
+Description	Signal Processing Unit validation for multi-unit configurations (up to 16).
+Input	Unit selection, Test checkbox list (Memory, SFP, BITE)
+Processing	• Select target STPU unit from available units (1-16)
+• Configure test selection based on checkbox list
+• Execute signal processing chain validation sequence
+• Perform SFP health polling for optical interfaces
+• Run selected tests (Memory, SFP, BITE)
+• Aggregate per-unit test results
+• Generate Per-unit Test Report with individual unit results
+• Update LED-based pass/fail indicators for each unit
+Output	Per-unit Test Report, LED-based pass/fail indicators
+
+STPU Memory Operations
+Field	Value
+Requirement ID	FR-008
+Description	Comprehensive testing of dual DDR4 chips, Flash, and EEPROM on STPU.
+Input	STPU Memory Type selection, Pattern, Address Start/End
+Processing	• Select target STPU memory device (DDR4/Flash/EEPROM)
+• Initialize STPU memory controller
+• Verify memory capacity through boundary testing
+• Execute bus validation using selected test pattern
+• Track test progress non-blockingly for UI responsiveness
+• Calculate error count from data comparison
+• Retrieve binary test data for analysis
+• Update real-time progress indicator (0-100%)
+• Generate completion status report
+Output	Error Count, retrieved Binary Data, 0-100% Progress indicator
+
+STPU BITE Operations
+Field	Value
+Requirement ID	FR-009
+Description	Comprehensive BITE testing for STPU including all subsystems
+Input	BITE test selection (Memory, SFP, Clock, General), Unit selection
+Processing	• Initialize BITE test sequence for selected STPU unit(s)
+• Poll subsystem health registers (Memory, SFP, Clock, General)
+• Validate register contents and detect errors
+• Aggregate BITE status across selected subsystems
+• Generate detailed BITE status table
+• Categorize and report error codes
+• Update LED pass/fail indicators
+• Log BITE execution to system audit trail
+Output	BITE status table, Error codes, LED pass/fail indicators
+
+STPU Flash Memory Operations
+Field	Value
+Requirement ID	FR-010
+Description	Configuration flash read/write operations for STPU
+Input	Flash operation type (Read/Write/Erase), Address range, Data pattern
+Processing	• Initialize STPU flash controller
+• Program flash controller with operation type and address range
+• Execute erase operation if required
+• Write data pattern to specified flash locations
+• Perform flash read-back for verification
+• Execute checksum verification
+• Ensure persistent storage integrity
+• Generate read data or write confirmation
+• Calculate and return checksum value
+Output	Read data, Write confirmation, Checksum value
+
+ STPU ADC Data Acquisition and Plotting
+Field	Value
+Requirement ID	FR-028
+Description	ADC data acquisition and real-time plotting for STPU
+Input	ADC channel, Sample count, Plot update rate
+Processing	• Select specified CSPU Lane  from STPU
+• Configure sample count for acquisition
+• Set plot update rate for real-time display
+• Capture ADC data samples
+• Perform FFT processing on acquired data
+• Execute timing analysis on captured data
+• Update real-time ADC plot with new samples
+• Render timing diagrams showing signal relationships
+• Calculate and display data statistics including timing measurements
+Output	Real-time ADC plot, Timing diagrams, Data statistics
+
+ Calibration Operations
+RX Phase Calibration
+Field	Value
+Requirement ID	FR-027
+Description	Receive chain phase and power calibration per channel and frequency.
+Input	Channel Selection (1-1920), Frequency Points, Reference Level (dBm)
+Processing	• Select target receive channel (1-1920)
+• Configure frequency points for calibration
+• Generate reference signal for calibration
+• Compare reference signal against measured values
+• Calculate phase offset for each channel and frequency
+• Collect calibration data through automated sequence
+• Generate binary correction coefficients
+• Create Phase vs Frequency plot for visualization
+• Store calibration data in non-volatile memory
+Output	Binary correction coefficients, Phase vs Frequency plot
+
+ Rx Power Calibration
+Field	Value
+Requirement ID	FR-031
+Description	Power calibration data processing and coefficient generation
+Input	Power measurement data, Frequency points, Target power levels
+Processing	• Receive power measurement data 
+• Process data in background thread to maintain UI responsiveness
+• Calculate power correction values for each frequency point
+• Generate power correction coefficients 
+• Store coefficients in system configuration
+• Validate coefficient accuracy through verification step
+Output	Power correction coefficients, Calibration curve plot
+
+TX Phase Calibration
+Field	Value
+Requirement ID	FR-030
+Description	TX calibration data loading, processing, and management
+Input	Calibration data file, Frequency/phase data, Channel selection
+Processing	• Load calibration data file from specified path
+• Parse frequency and phase data from file
+• Validate data format and completeness
+• Select target channels for calibration
+• Perform phase calculation from loaded data
+• Generate TX calibration coefficients
+• Create data validation report
+• Store coefficients in system configuration
+• Update TX calibration status
+Output	TX calibration coefficients, Data validation report
+
+ IQ Data Streaming and Retrieval
+IQ Data Streaming
+Field	Value
+Requirement ID	FR-035
+Description	Real-time streaming of complex IQ (In-phase/Quadrature) data from ADC channels with continuous capture and configurable frequency spot selection. 
+Input	DRM Unit Selection (1-120  DRM units), Streaming Mode (Continuous),  Frequency Spot Selection (430-450 MHz) 
+Processing	• Select specified DRM unit(s).
+• Initialize continuous streaming mode for real-time IQ data acquisition
+•  Configure frequency spot within 430-450 MHz range (global setting for all channels) 
+• Apply calibration corrections (gain/phase) to streamed data
+• Stream data to configured output buffer in real-time
+Output	Continuous Complex Binary IQ Data Stream (I+Q sample pairs), Stream status indicators 
+IQ Data Streaming Status Monitoring
+Field	Value
+Requirement ID	FR-036
+Description	Monitor and display IQ streaming status for all 1920 channels across 120 DRM units (120 DRM × 16 channels each).
+Input	DRM Unit Selection (1-120), Channel Range Selection (1-16 per DRM), Monitoring Refresh Interval
+Processing	• Initialize status monitoring for all 120 DRM units
+• Poll streaming status registers for each of the 1920 channels (120 DRM × 16 channels)
+• Track streaming active/inactive state per channel
+• Detect and count streaming errors per channel
+• Aggregate status data for all channels
+• Display comprehensive pie chartshowing all 1920 channels
+• Update status display 
+• Log status changes and alert events to system log
+Output	Status chartfor all 1920 channels (streaming state)
+ IQ Data Retrieving and Plotting
+Field	Value
+Requirement ID	FR-037
+Description	Separate Server Application retrieves IQ data from STPU subsystem via 10G Ethernet connection and provides Time Domain and FFT visualization with automatic data storage.
+Input	STPU Channel Selection (Horizontal/Vertical 2 channels), Sample Count (1K-64K samples), 10G Ethernet Server IP and Port, Storage Path Configuration
+Processing	• Initialize separate Server Application process for IQ data retrieval
+• Establish 10G Ethernet connection with STPU subsystem
+• Request IQ data from specified STPU channel (Horizontal/Vertical polarization)
+• Retrieve IQ data samples in range of 1K-64K samples
+• Receive complex IQ data stream over 10G link with high throughput
+• Process and buffer incoming IQ data for visualization
+• Generate Time Domain plot showing I and Q samples versus time
+• Perform FFT processing to generate frequency spectrum (Basic FFT)
+• Generate FFT plot showing frequency versus magnitude
+• Provision tosave retrieved IQ data to configured storage location
+• Store data with timestamp and channel metadata for later analysis
+• Update plots in real-time as data is retrieved
+• Display data statistics (sample count, signal amplitude, power levels)
+Output	Time Domain Plot (I/Q vs Time), FFT Plot (Frequency vs Magnitude), Saved IQ Data Files with metadata, Data statistics display
+
+
+
+ Monitoring and Diagnostics
+ Temperature Monitoring
+Field	Value
+Requirement ID	FR-035
+Description	Real-time temperature polling for all system modules.
+Input	Monitoring Interval (100ms-60s), Alert Thresholds
+Processing	• Initialize temperature monitoring thread with specified interval
+• Poll temperature sensors across all system modules
+• Collect Celsius temperature readings
+• Compare readings against configured alert thresholds
+• Execute historical data logging for trend analysis
+• Evaluate threshold violation logic
+• Generate alert messages for out-of-range temperatures
+• Update real-time temperature display
+• Log temperature history to database
+Output	Real-time Celsius values, Threshold violation alert messages
+
+
+ Block Mod Testing Framework
+ Visual Test Configuration
+Field	Value
+Requirement ID	FR-037
+Description	Block diagram-based test sequence creation and execution.
+Input	Block Type (Source/Sink/Process), graphical connections
+Processing	• Interpret block diagram configuration from user interface
+• Identify block types (Source/Sink/Process)
+• Parse graphical connections between blocks
+• Validate block sequence for execution
+• Interpret block parameters and configurations
+• Execute test sequence by processing blocks in order
+• Aggregate results from each block execution
+• Generate per-block execution logs
+• Save test diagram file for future reuse
+• Restore network setup for block communication
+Output	Saved Test Diagram File, Per-block execution logs
+
+ Reporting and Database
+ Report Generation
+Field	Value
+Requirement ID	FR-039
+Description	Generate automated test reports in Excel and PDF formats.
+Input	Report Format selection (Excel/PDF), Data filter criteria
+Processing	• Format data using QXlsx library for Excel output
+• Generate charts and graphs from test data
+• Create multi-sheet Excel workbook structure
+• Convert report to PDF format using PDF library
+• Export action log data
+• Save report to specified location
+• Generate report summary statistics
+Output	Formal Test Report (Excel/PDF), Action log export
+
+ System Configuration
+ Ethernet Configuration
+Field	Value
+Requirement ID	FR-044
+Description	Configure network parameters for all hardware units.
+Input	IP Address, Subnet Mask, Gateway, MAC Address
+Processing	• Validate IP address format and network constraints
+• Configure IP assignment for each hardware unit
+• Program MAC addresses to network interfaces
+• Write network configuration to EEPROM for persistent storage
+• Generate IP Table showing all configured units
+• Update network routing tables
+• Save configuration to history log
+• Verify network connectivity after configuration
+• Apply changes to running system
+Output	IP Table of all units, Configuration history log
+
+
+ Debug Operations
+FPGA Register Debug
+Field	Value
+Requirement ID	FR-047
+Description	Low-level FPGA register read/write for system debugging.
+Input	Register Address (Hex), Data Value, Unit Selection
+Processing	• Select target unit for register operation
+• Parse register address from hex input
+• Execute single or block read-write operation based on mode
+• Read current register value from FPGA
+• Write data value to specified register
+• Verify written value through readback operation
+• Return current register value in hex format
+• Update operation status indicator
+• Log register access to debug trail
+Output	Current Register Value (Hex), Operation status
+
+
+
+
+System-Wide Additional Requirements
+ Endurance Testing
+Field	Value
+Requirement ID	FR-033
+Description	Extended endurance testing for HPA and system components
+Input	Test duration, Test parameters, Monitoring interval
+Processing	• Initialize endurance test with specified duration
+• Configure test parameters for target components
+• Execute continuous operation monitoring thread
+• Log operational data at specified monitoring interval
+• Detect and record faults during endurance run
+• Calculate failure statistics from logged data
+• Determine time-to-failure metrics
+• Generate comprehensive endurance test report
+• Display real-time test progress
+Output	Endurance test report, Failure statistics, Time-to-failure data
+
+System Monitoring (Multi-Unit)
+Field	Value
+Requirement ID	FR-034
+Description	Unified system monitoring across all hardware units (CCMU, CMM, DTM, STPU, CSPU, SPU, DRM)
+Input	Unit selection, Parameter selection, Monitoring interval
+Processing	• Initialize multi-threaded health monitoring for selected units
+• Aggregate status data from all monitored units
+• Poll health registers at specified monitoring interval
+• Consolidate status into unified dashboard
+• Generate per-unit health indicators
+• Detect anomalies and generate alerts
+• Display historical data trends
+• Update monitoring display in real-time
+Output	Unified status dashboard, Per-unit health indicators, Historical data
+
+Digital IQ Data Plotting
+Field	Value
+Requirement ID	FR-036
+Description	Digital IQ data visualization and analysis
+Input	IQ data source, Plot type (Constellation, Time, Frequency)
+Processing	• Select IQ data source from specified unit
+• Process incoming digital IQ data stream
+• Generate constellation plot showing I vs Q points
+• Create time domain plot of IQ samples
+• Generate frequency domain plot using FFT
+• Compute signal quality indicators
+• Update plots in real-time
+• Display statistical measurements
+Output	IQ constellation plot, EVM metrics, Signal quality indicators
+
+ Rx System Core Operations
+Field	Value
+Requirement ID	FR-038
+Description	Core RX system operations and management
+Input	Operation type, System configuration, Site selection
+Processing	• Initialize RX system based on operation type
+• Load system configuration parameters
+• Allocate system resources for selected site
+• Execute core RX operations (startup, calibration, testing)
+• Monitor system status during operations
+• Generate operation results and status reports
+• Log error reports for troubleshooting
+• Update system status display
+Output	System status, Operation results, Error reports
+
+Block Mode Testing
+Field	Value
+Requirement ID	FR-040
+Description	Block mode testing with scene-based configuration
+Input	Block type (Source/Sink/Process), Block connections, Test parameters
+Processing	• Load block mode scene configuration
+• Interpret block type definitions (Source/Sink/Process)
+• Parse block connection topology
+• Configure test parameters for each block
+• Interpret block sequence for execution
+• Execute data flow through connected blocks
+• Visualize data flow during execution
+• Aggregate block test results
+• Generate data flow visualization
+• Log errors to error log
+Output	Block test results, Data flow visualization, Error logs
+
+ HSDC Data Streaming
+Field	Value
+Requirement ID	FR-041
+Description	High-Speed Data Converter (HSDC) data streaming and automation
+Input	Streaming mode, Data rate, Buffer configuration
+Processing	• Configure HSDC streaming mode (continuous/burst)
+• Set data rate parameters
+• Configure buffer sizes and thresholds
+• Execute high-speed data capture sequence
+• Handle streaming protocol handshaking
+• Process streamed data in real-time
+• Calculate streaming statistics (throughput, errors)
+• Monitor buffer status and prevent overflow
+• Output streamed data to destination
+	 
+Output	Streamed data, Streaming statistics, Buffer status
+
+ Action Log Management
+Field	Value
+Requirement ID	FR-042
+Description	System action logging with save/delete capabilities
+Input	Log type, Log message, Timestamp
+Processing	• Create log entry with specified type and message
+• Attach timestamp to log entry
+• Store log entry to file or database
+• Manage log file rotation and archival
+• Provide log viewer display interface
+• Enable log save operations
+• Enable log delete operations
+• Export logs to external format
+• Search and filter log entries
+Output	Action log file, Log viewer display, Export options
+
+ Pulsed CW Signal Generation
+Field	Value
+Requirement ID	FR-043A
+Description	Pulsed Continuous Wave signal setup and generation
+Input	Carrier frequency, Pulse width, PRI, Duty cycle
+Processing	• Configure carrier frequency for CW generation
+• Set pulse width parameters
+• Configure PRI (Pulse Repetition Interval)
+• Calculate and set duty cycle
+• Control RF output for pulsed operation
+• Verify pulse timing configuration
+• Generate RF output with pulse profile
+• Verify pulse profile against specifications
+• Update RF output status display
+Output	RF output status, Pulse profile verification
+
+ Lane Validation Testing
+Field	Value
+Requirement ID	FR-045
+Description	Optical lane validation and testing
+Input	Lane selection, Validation test type
+Processing	• Select target optical lane for validation
+• Execute lane health polling sequence
+• Detect lane errors and anomalies
+• Run validation test sequence based on test type
+• Aggregate lane status data
+• Generate lane status table
+• Compile validation results
+• Calculate error counts
+• Report lane health indicators
+Output	Lane status table, Validation results, Error counts
+
+ Chain Test BITE
+Field	Value
+Requirement ID	FR-046
+Description	Complete chain test BITE operations across all subsystems
+Input	Chain selection, BITE test sequence, Monitoring options
+Processing	• Select target chain for testing
+• Initialize multi-unit BITE coordination
+• Execute BITE test sequence across selected chain
+• Coordinate health monitoring threads across units
+• Aggregate BITE results from all subsystems
+• Generate comprehensive chain test report
+• Compile per-unit BITE results
+• Determine overall Pass/Fail summary
+• Log chain test execution
+Output	Chain test report, Per-unit BITE results, Pass/Fail summary
+
+ Application Settings
+Theme Selection
+Field	Value
+Requirement ID	FR-050
+Description	Customization of application UI visual themes.
+Input	Theme selection (Light, Dark, Blue, Neon, etc.)
+Processing	• Load selected theme stylesheet (QSS file)
+• Apply Qt stylesheet to application widgets
+• Refresh widget visual appearance
+• Update color scheme across all UI elements
+• Persist theme selection to user preferences
+• Trigger UI repaint for visual refresh
+• Validate theme compatibility with current UI state
+• Update theme preview display
+Output	Updated UI color scheme and visual appearance
+
+
+
+
+
+
+
+
+
+Software System Attributes
+Performance Requirements
+Requirement	Target	Rationale
+UI Response Time	<200ms	Maintain user productivity
+Data Acquisition Rate	Up to 1 MS/s	Meet ADC testing requirements
+Network Latency	<100ms round-trip	Ensure real-time control
+Database Query Time	<1s for typical queries	Responsive reporting
+Memory Usage	<500MB typical	Efficient resource utilization
+Startup Time	<10s to main window	Quick access to testing
+FFT Calculation	<100ms for 65536 points	Real-time analysis
+
+Safety Requirements
+Functional operations shall be restricted when any of the hardware modules are not detected. This shall be done to avoid abnormal behavior of the application software. Warning / error messages shall popped up in the GUI, if any of the input parameters is invalid or any invalid operation is done.
+Security Requirements
+Requirement	Description
+Authentication	Mandatory user login with secure password storage
+Authorization	Role-based access control for all functions
+Session Management	Automatic timeout and secure session handling
+Password Policy	Minimum complexity requirements enforced
+
+Software Quality Attributes
+The software is designed to run under Microsoft Windows operating system. The application software for DPRDR81791 Application will be available in the test set-up provided. All the required utilities and tools will be pre-loaded in the system. User will be able to run the software at any time. If the required test set-up is available then all functions of the software will be performed.
+Maintainability
+The software will be maintained by using the software version details and program checksum.
+Other Requirements
+Hardware Requirement Details
+Ethernet 
+Optical connector
+Software Requirement Details
+Application
+S No	NAME	OS / VERSION	DESCRIPTION
+1	Operating System	Windows	Application will be developed in Windows platform
+2	IDE	QT Creator 5.14.2	This IDE is used to develop the application
+
+
+
+
+
+
+
+
+
+
+
+
+
+Requirement ID in SRS	Section / Requirement ID in Customer Document
+	
+	
+	
+
+
+
+Appendix A: MAPPING KC
+
+<This section should consist of the mapping between the KC with the requirements in the software. The KC listed for the product / system should be mapped to the requirements of the software in the tabular format (tabular reference to be taken from the below mentioned reference)
+
+Refer section, “Mapping KC in Software Requirements Document” in the document, “KC Implementation Guidelines”
+
+Note: This section is mandatory only for product / system which is under the AS9100 standard. If the product / system is not under AS9100 standard, mention “NA” in this section.>
+
+
+Appendix B:
+<Provide information that shall be supportive to the points mentioned in the above sections in the document.>
